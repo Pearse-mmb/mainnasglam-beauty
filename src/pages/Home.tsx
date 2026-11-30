@@ -50,25 +50,25 @@ export default function Home({ onNavigate }: HomeProps) {
               </span> */}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full sm:w-auto">
-              <button
-                onClick={() => go('portfolio')}
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#FBF6F0] text-[#1F1714] text-sm font-bold tracking-wide hover:bg-[#F3C287] transition-colors text-center shadow-lg"
-                style={{ borderRadius: 'var(--radius)' }}
-              >
-                Explore our services
-              </button>
+         <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full sm:w-auto">
+  <button
+    onClick={() => go('booking')}
+    className="w-full sm:w-auto px-8 py-3.5 bg-[#F3C287] text-[#1F1714] text-sm font-bold tracking-wide hover:bg-[#FBF6F0] transition-colors text-center shadow-lg"
+    style={{ borderRadius: 'var(--radius)' }}
+  >
+    Book Now
+  </button>
 
-              <a
-                href={INSTAGRAM_DM}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#170F0C]/40 border-2 border-[#F3C287] text-[#F3C287] text-sm font-bold tracking-wide hover:bg-[#F3C287] hover:text-[#1F1714] transition-colors text-center backdrop-blur-sm shadow-lg"
-                style={{ borderRadius: 'var(--radius)' }}
-              >
-                Book via Instagram
-              </a>
-            </div>
+  <a
+    href={INSTAGRAM_DM}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="w-full sm:w-auto px-8 py-3.5 bg-[#170F0C]/40 border-2 border-[#F3C287] text-[#F3C287] text-sm font-bold tracking-wide hover:bg-[#F3C287] hover:text-[#1F1714] transition-colors text-center backdrop-blur-sm shadow-lg"
+    style={{ borderRadius: 'var(--radius)' }}
+  >
+    Book via Instagram
+  </a>
+</div>
           </div>
         </div>
       </section>

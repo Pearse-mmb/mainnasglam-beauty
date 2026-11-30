@@ -722,7 +722,7 @@ Time I need to be ready: ${readyTime}${isBridal || selectedService.title.include
 
               <div className={`grid gap-5 ${section.category === 'In-Call Makeup' ? 'sm:grid-cols-2 lg:grid-cols-4' : section.category === 'Lessons' ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
                 {items.map((service) => (
-                  <ServiceCard key={service.title} service={service} onBook={openBooking} />
+              <ServiceCard key={service.title} service={service} onBook={() => onNavigate('booking')} />
                 ))}
               </div>
             </div>
