@@ -8,7 +8,7 @@ interface FooterProps {
 const INSTAGRAM_URL = 'https://www.instagram.com/mainnasglam_beauty/'
 const INSTAGRAM_BACKUP_URL = 'https://www.instagram.com/mainnasglam_beauty_/'
 const TIKTOK_URL = 'https://www.tiktok.com/@mainnasglam_beauty'
-const FACEBOOK_URL = 'https://www.facebook.com/search/top?q=Kwalliya%20signature'
+// const FACEBOOK_URL = 'https://www.facebook.com/search/top?q=Kwalliya%20signature'
 const OFFICIAL_EMAIL = 'Info@mainnasglamltd.com'
 
 const InstagramIcon = () => (
@@ -70,7 +70,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 <TikTokIcon />
               </a>
 
-              <a
+              {/* <a
                 href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -78,7 +78,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 aria-label="Facebook"
               >
                 f
-              </a>
+              </a> */}
             </div>
           </div>
 
@@ -123,14 +123,12 @@ export default function Footer({ onNavigate }: FooterProps) {
                 Send an Enquiry →
               </button>
 
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-left text-[#C8956C] hover:text-[#FAF8F4]"
-              >
-                Book via Instagram →
-              </a>
+              <button
+              onClick={() => go('booking')}
+              className="text-left text-[#C8956C] hover:text-[#FAF8F4]"
+            >
+              Book Now →
+            </button>
 
               <a
                 href={INSTAGRAM_BACKUP_URL}
@@ -141,14 +139,14 @@ export default function Footer({ onNavigate }: FooterProps) {
                 Instagram Backup →
               </a>
 
-              <a
+              {/* <a
                 href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-left text-[#C8956C] hover:text-[#FAF8F4]"
               >
                 Facebook →
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
@@ -178,14 +176,14 @@ export default function Footer({ onNavigate }: FooterProps) {
               TikTok
             </a>
 
-            <a
+            {/* <a
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#9A928A] tracking-widest uppercase"
             >
               Facebook
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

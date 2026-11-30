@@ -19,20 +19,31 @@ const TikTokIcon = () => (
     <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.98a8.2 8.2 0 004.82 1.55V7.1a4.85 4.85 0 01-1.05-.41z"/>
   </svg>
 )
+const WHATSAPP_NUMBER = '447311304224'
 
 export default function Contact({ onNavigate }: ContactProps) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
-      setSubmitted(true)
-    }, 1200)
-  }
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault()
+  const text = [
+    'Hello Mainnasglam Beauty! I have an enquiry.',
+    '',
+    `Name: ${form.name}`,
+    `Email: ${form.email}`,
+    `Subject: ${form.subject}`,
+    '',
+    form.message,
+  ].join('\n')
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+    '_blank',
+    'noopener,noreferrer',
+  )
+  setSubmitted(true)
+}
 
   const go = (page: Page) => {
     onNavigate(page)
@@ -60,7 +71,7 @@ export default function Contact({ onNavigate }: ContactProps) {
             {/* Info */}
             <div>
               <p className="text-[#4A4540] leading-relaxed mb-12 max-w-sm">
-                For enquiries about sessions, commissions, the shop, or anything else — fill in the form or reach out on social. All messages receive a personal response.
+             For questions about makeup, lashes, brows, braids or lessons — fill in the form or reach out on social. All messages receive a personal response.
               </p>
 
               <div className="space-y-10">
@@ -103,7 +114,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                 <div>
                   <p className="text-[#9A928A] text-xs tracking-widest uppercase mb-3">Response Time</p>
                   <p className="text-[#7A726A] text-sm leading-relaxed">
-                    All enquiries receive a personal reply within 2–3 working days.
+                    All enquiries receive a personal reply within 2 working days.
                   </p>
                 </div>
 
@@ -129,7 +140,7 @@ export default function Contact({ onNavigate }: ContactProps) {
                   </div>
                   <h3 className="font-display text-2xl font-medium text-[#1C1915] mb-4">Message received.</h3>
                   <p className="text-[#7A726A] text-sm leading-relaxed max-w-xs mx-auto">
-                    Thank you for getting in touch. I'll reply personally within 2–3 working days.
+                    Thank you for getting in touch. I'll reply personally within 2 working days.
                   </p>
                 </div>
               ) : (
@@ -167,13 +178,12 @@ export default function Contact({ onNavigate }: ContactProps) {
                       className={`${inputClass} cursor-pointer`}
                       required
                     >
-                      <option value="" disabled>Select a subject</option>
-                      <option>Portrait Session Enquiry</option>
-                      <option>Brand & Editorial Enquiry</option>
-                      <option>Event Photography Enquiry</option>
-                      <option>Creative Commission</option>
-                      <option>Shop / Prints Enquiry</option>
-                      <option>General Enquiry</option>
+                    <option>Makeup Enquiry</option>
+                    <option>Lash Enquiry</option>
+                    <option>Brows / Microblading Enquiry</option>
+                    <option>Braids / Hair Enquiry</option>
+                    <option>Lessons / Training</option>
+                    <option>General Enquiry</option>
                     </select>
                   </div>
 
@@ -187,20 +197,14 @@ export default function Contact({ onNavigate }: ContactProps) {
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       className={`${inputClass} resize-none`}
                     />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className={`w-full py-4 text-sm font-medium tracking-wide transition-colors ${
-                      loading
-                        ? 'bg-[#D8D0C4] text-[#7A726A] cursor-not-allowed'
-                        : 'bg-[#1C1915] text-[#FAF8F4] hover:bg-[#8C5E3A]'
-                    }`}
-                    style={{ borderRadius: 'var(--radius)' }}
-                  >
-                    {loading ? 'Sending…' : 'Send Message'}
-                  </button>
+                    </div>
+                <button
+                  type="submit"
+                  className="w-full py-4 text-sm font-medium tracking-wide bg-[#1C1915] text-[#FAF8F4] hover:bg-[#8C5E3A] transition-colors"
+                  style={{ borderRadius: 'var(--radius)' }}
+                >
+                  Send on WhatsApp
+                </button>
                 </form>
               )}
             </div>

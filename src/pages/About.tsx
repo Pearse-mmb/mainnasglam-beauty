@@ -40,13 +40,14 @@ export default function About({ onNavigate }: AboutProps) {
         'You may reschedule once, provided you give at least 48 hours’ notice before your appointment day.',
       ],
     },
-    {
-      title: 'Lateness',
-      content: [
-        'Please ensure you arrive on time. A 10-minute grace period is allowed.',
-       
-      ],
-    },
+   {
+  title: 'Lateness',
+  content: [
+    'Please ensure you arrive on time. A 10-minute grace period is allowed.',
+    'If you arrive 11–20 minutes late, a £15 late fee applies. If you arrive 21–30 minutes late, a £30 late fee applies.',
+    'If you are more than 30 minutes late, your appointment is automatically cancelled and your deposit is forfeited. No rescheduling is allowed for that booking, and a new booking requires a new deposit.',
+  ],
+},
     {
       title: 'Hair Requirements',
       content: [
@@ -317,14 +318,13 @@ export default function About({ onNavigate }: AboutProps) {
           </div>
 
           <div className="flex gap-6">
-                  <a
+          <a
           href="https://www.instagram.com/mainnasglam_beauty/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto px-8 py-3.5 border border-[#FBF6F0]/60 text-[#FBF6F0] text-sm font-semibold tracking-wide hover:border-[#E0A96D] hover:text-[#E0A96D] transition-colors text-center"
-          style={{ borderRadius: 'var(--radius)' }}
+          className="text-sm font-medium text-[#1C1915] border-b border-[#1C1915] pb-0.5 hover:text-[#8C5E3A] hover:border-[#8C5E3A] transition-colors"
         >
-          Book via Instagram
+          Instagram →
         </a>
 
             <a

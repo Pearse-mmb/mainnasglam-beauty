@@ -122,7 +122,7 @@ const items: PortfolioItem[] = [
 const categories: Category[] = ['All', 'Makeup', 'Brows', 'Lashes', 'Braids']
 const serviceCategories: Exclude<Category, 'All'>[] = [
   'Makeup',
-  'Microblading',
+  'Brows',
   'Lashes',
   'Braids',
 ]
@@ -312,14 +312,16 @@ export default function Portfolio({ onNavigate }: PortfolioProps) {
                 </p>
                 <p className="mt-1 font-display text-xl font-medium">{lightbox.title}</p>
               </div>
-              <a
-                href={INSTAGRAM_DM}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit items-center rounded-full bg-[#8C5228] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#946343]"
-              >
-                Book This Look →
-              </a>
+                        <button
+              type="button"
+              onClick={() => {
+                setLightbox(null)
+                go('booking')
+              }}
+              className="inline-flex w-fit items-center rounded-full bg-[#8C5228] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#946343]"
+            >
+              Book This Look →
+            </button>
             </div>
           </div>
         </div>
@@ -367,14 +369,13 @@ export default function Portfolio({ onNavigate }: PortfolioProps) {
             Your next look starts here.
           </h2>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={INSTAGRAM_DM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-[#8C5228] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#946343]"
-            >
-              Click to Book
-            </a>
+                    <button
+            type="button"
+            onClick={() => go('booking')}
+            className="rounded-full bg-[#8C5228] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#946343]"
+          >
+            Book Now
+          </button>
             <button
               type="button"
               onClick={() => go('services')}
