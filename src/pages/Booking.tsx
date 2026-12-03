@@ -62,8 +62,7 @@ const services: Service[] = [
   { id: 'soft-full', title: 'Soft / Full Glam', category: 'studio', price: 70 },
   { id: 'guest-glam', title: 'Bridesmaids & Wedding Guest Glam', category: 'studio', price: 100, event: true, people: true },
   { id: 'birthday', title: 'Birthday / Graduation Makeup', category: 'studio', price: 80 },
-   { id: 'bridal', title: 'Bridal Makeup', category: 'home', price: 200, event: true, people: true, quote: true },
-
+ { id: 'bridal-studio', title: 'Bridal Makeup', category: 'studio', price: 200, event: true, people: true, quote: true },
   // Home service makeup
   { id: 'soft-full-home', title: 'Soft / Full Glam — Home Service', category: 'home', price: 130 },
   { id: 'birthday-home', title: 'Birthday / Graduation Makeup', category: 'home', price: 100 },
