@@ -62,7 +62,7 @@ const services: Service[] = [
   { id: 'soft-full', title: 'Soft / Full Glam', category: 'studio', price: 70 },
   { id: 'guest-glam', title: 'Bridesmaids & Wedding Guest Glam', category: 'studio', price: 100, event: true, people: true },
   { id: 'birthday', title: 'Birthday / Graduation Makeup', category: 'studio', price: 80 },
-  { id: 'outfit', title: 'Extra outfit (add to a makeup booking)', category: 'studio', price: 20 },
+   { id: 'bridal', title: 'Bridal Makeup', category: 'home', price: 200, event: true, people: true, quote: true },
 
   // Home service makeup
   { id: 'soft-full-home', title: 'Soft / Full Glam — Home Service', category: 'home', price: 130 },
@@ -101,25 +101,46 @@ const services: Service[] = [
       { label: 'Bum length', price: 120 },
     ],
   },
-  { id: 'smedium-knotless', title: 'Smedium Knotless Braids', category: 'braids', price: null },
-  {
-    id: 'boho', title: 'Boho Braids', category: 'braids', price: null,
-    options: [
-      { label: 'Shoulder length', price: 90 },
-      { label: 'Mid-back length', price: 120 },
-      { label: 'Waist length', price: 150 },
-      { label: 'Bum length', price: 180 },
-    ],
-  },
-  {
-    id: 'french-curls', title: 'Boho French Curls', category: 'braids', price: null,
-    options: [
-      { label: 'Medium — shoulder length', price: 100 },
-      { label: 'Medium — mid-back length', price: 120 },
-      { label: 'Medium — waist length', price: 150 },
-      { label: 'Small — shoulder length', price: 200 },
-    ],
-  },
+{
+  id: 'smedium-knotless', title: 'Smedium Knotless Braids', category: 'braids', price: null,
+  options: [
+    { label: 'Mid-back length', price: 120 },
+    { label: 'Bum length', price: 150 },
+  ],
+},
+{
+  id: 'faux-locs', title: 'Faux Locs', category: 'braids', price: null,
+  options: [
+    { label: 'Medium size', price: 80 },
+    { label: 'Small size', price: 100 },
+  ],
+},
+{
+  id: 'boho', title: 'Boho Braids', category: 'braids', price: null,
+  options: [
+    { label: 'Medium shoulder length', price: 100 },
+    { label: 'Smedium shoulder length', price: 130 },
+    { label: 'Medium Midback length', price: 130 },
+    { label: 'Small midback length', price: 200 },
+    // Add the bum length line here once the price is confirmed:
+    // { label: 'Medium bum length', price: 0 },
+  ],
+},
+ {
+  id: 'french-curls',
+  title: 'Boho French Curls',
+  category: 'braids',
+  price: null,
+  options: [
+    { label: 'Small — shoulder length', price: 180 },
+    { label: 'Smedium — shoulder length', price: 130 },
+    { label: 'Layered — small size', price: 180 },
+    { label: 'Layered — medium size', price: 130 },
+    { label: 'Medium — waist length', price: 130 },
+    { label: 'Medium — mid-back length', price: 110 },
+    { label: 'Medium — shoulder length', price: 80 },
+  ],
+},
   {
     id: 'crochet-medium', title: 'Medium Crochet Miracle Knots', category: 'braids', price: 100,
     notes: ['Human or synthetic hair crochet.', 'About 200g–300g of hair is needed.'],
@@ -617,33 +638,41 @@ export default function Booking({ onNavigate }: BookingProps) {
 
                     {active && (s.options || s.notes || isHair) && (
                       <div className="space-y-4 px-4 pb-5 pl-11">
-                        {s.options && (
-                          <fieldset>
-                            <legend className="mb-2 text-xs font-medium text-[#1C1915]">Choose size / length</legend>
-                            <div className="grid gap-2 sm:grid-cols-2">
-                              {s.options.map((o) => (
-                                <label
-                                  key={o.label}
-                                  className={`flex cursor-pointer items-center justify-between gap-3 border bg-white px-3 py-2.5 text-sm ${
-                                    optionLabel === o.label ? 'border-[#8C5E3A]' : 'border-[#D8D0C4]'
-                                  }`}
-                                >
-                                  <span className="flex items-center gap-2">
-                                    <input
-                                      type="radio"
-                                      name="option"
-                                      checked={optionLabel === o.label}
-                                      onChange={() => setOptionLabel(o.label)}
-                                      className="accent-[#8C5E3A]"
-                                    />
-                                    {o.label}
-                                  </span>
-                                  <span className="text-[#8C5E3A]">{money(o.price)}</span>
-                                </label>
-                              ))}
-                            </div>
-                          </fieldset>
-                        )}
+                     {s.options && (
+  <fieldset>
+    <legend className="mb-2 text-xs font-medium text-[#1C1915]">Available services</legend>
+    <div className="grid gap-2">
+      {s.options.map((o) => (
+        <label
+          key={o.label}
+          className={`flex cursor-pointer items-start justify-between gap-3 border bg-white px-3 py-3 text-sm ${
+            optionLabel === o.label ? 'border-[#8C5E3A]' : 'border-[#D8D0C4]'
+          }`}
+        >
+          <span className="flex items-start gap-2">
+            <input
+              type="radio"
+              name="option"
+              checked={optionLabel === o.label}
+              onChange={() => setOptionLabel(o.label)}
+              className="mt-1 accent-[#8C5E3A]"
+            />
+            <span>
+              <span className="block font-medium text-[#1C1915]">{o.label}</span>
+              {isHair && (
+                <span className="block text-xs text-[#7A726A]">
+                  Hair extensions not included in price
+                </span>
+              )}
+            </span>
+          </span>
+          <span className="whitespace-nowrap font-medium text-[#8C5E3A]">{money(o.price)}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+)}
+                      
 
                         {s.notes && (
                           <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-[#4A4540]">

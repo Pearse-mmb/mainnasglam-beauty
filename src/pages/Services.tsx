@@ -260,25 +260,48 @@ const services: Service[] = [
       { label: 'Bum length', price: 120 },
     ],
   },
-  { title: 'Smedium Knotless Braids', price: null, category: 'Braids' },
- {
-  title: 'Boho Braids', price: null, category: 'Braids', startingAt: true,
+  {
+  title: 'Smedium Knotless Braids', price: null, category: 'Braids', startingAt: true,
   sizes: [
-    { label: 'Shoulder length', price: 90 },
     { label: 'Mid-back length', price: 120 },
-    { label: 'Waist length', price: 150 },
-    { label: 'Butt length', price: 180 },
+    { label: 'Bum length', price: 150 },
   ],
 },
-  {
-    title: 'Boho French Curls', price: null, category: 'Braids', startingAt: true,
-    sizes: [
-      { label: 'Medium — shoulder length', price: 100 },
-      { label: 'Medium — mid-back length', price: 120 },
-      { label: 'Medium — waist length', price: 150 },
-      { label: 'Small — shoulder length', price: 200 },
-    ],
-  },
+{
+  title: 'Faux Locs', price: null, category: 'Braids', startingAt: true,
+  sizes: [
+    { label: 'Medium size', price: 80 },
+    { label: 'Small size', price: 100 },
+  ],
+},
+ {
+  title: 'Boho Braids',
+  price: null,
+  category: 'Braids',
+  startingAt: true,
+  sizes: [
+    { label: 'Medium shoulder length', price: 100 },
+    { label: 'Smedium shoulder length', price: 130 },
+    { label: 'Medium mid-back length', price: 130 },
+    { label: 'Medium mid-back length', price: 120 },
+    { label: 'Small mid-back length', price: 200 },
+  ],
+},
+{
+  title: 'Boho French Curls',
+  price: null,
+  category: 'Braids',
+  startingAt: true,
+  sizes: [
+    { label: 'Small — shoulder length', price: 180 },
+    { label: 'Smedium — shoulder length', price: 130 },
+    { label: 'Layered — small size', price: 180 },
+    { label: 'Layered — medium size', price: 130 },
+    { label: 'Medium — waist length', price: 130 },
+    { label: 'Medium — mid-back length', price: 110 },
+    { label: 'Medium — shoulder length', price: 80 },
+  ],
+},
   {
     title: 'Medium Crochet Miracle Knots', price: 100, category: 'Braids',
     details: ['Human or synthetic hair crochet.', 'Approximately 200g–300g of hair is required.'],
