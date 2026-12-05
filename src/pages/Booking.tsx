@@ -114,17 +114,24 @@ const services: Service[] = [
     { label: 'Small size', price: 100 },
   ],
 },
+
 {
-  id: 'boho', title: 'Boho Braids', category: 'braids', price: null,
+  id: 'boho',
+  title: 'Boho Braids',
+  category: 'braids',
+  price: null,
   options: [
     { label: 'Medium shoulder length', price: 100 },
     { label: 'Smedium shoulder length', price: 130 },
-    { label: 'Medium Midback length', price: 130 },
-    { label: 'Small midback length', price: 200 },
-    // Add the bum length line here once the price is confirmed:
-    // { label: 'Medium bum length', price: 0 },
+    { label: 'Medium mid-back length', price: 130 },
+    { label: 'Small mid-back length', price: 200 },
+    { label: 'Smedium mid-back length', price: 150 },
+    { label: 'Smedium bum length', price: 180 },
+    { label: 'Medium bum length', price: 150 },
+    { label: 'Small bum length', price: 200 },
   ],
 },
+
  {
   id: 'french-curls',
   title: 'Boho French Curls',

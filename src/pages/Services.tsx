@@ -274,7 +274,8 @@ const services: Service[] = [
     { label: 'Small size', price: 100 },
   ],
 },
- {
+
+{
   title: 'Boho Braids',
   price: null,
   category: 'Braids',
@@ -283,10 +284,14 @@ const services: Service[] = [
     { label: 'Medium shoulder length', price: 100 },
     { label: 'Smedium shoulder length', price: 130 },
     { label: 'Medium mid-back length', price: 130 },
-    { label: 'Medium mid-back length', price: 120 },
     { label: 'Small mid-back length', price: 200 },
+    { label: 'Smedium mid-back length', price: 150 },
+    { label: 'Smedium bum length', price: 180 },
+    { label: 'Medium bum length', price: 150 },
+    { label: 'Small bum length', price: 200 },
   ],
 },
+
 {
   title: 'Boho French Curls',
   price: null,
